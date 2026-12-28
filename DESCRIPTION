@@ -1,7 +1,7 @@
 Package: fipsharmonizer
 Type: Package
 Title: Harmonize FIPS Codes Across Time
-Version: 0.1.0
+Version: 0.2.0
 Author: Your Name
 Maintainer: Your Name <your.email@example.com>
 Description: Functions to harmonize FIPS codes across different time periods
@@ -11,8 +11,11 @@ Encoding: UTF-8
 LazyData: true
 Depends: R (>= 3.5.0)
 Imports:
-    dplyr,
+    dplyr (>= 1.1.0),
     readr,
     rlang,
-    stringr
+    stringr,
+    utils
+Suggests:
+    testthat
 RoxygenNote: 7.3.2

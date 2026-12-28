@@ -24,25 +24,40 @@ harmonize_fips(
 
 \item{fips_col}{The name of the column containing FIPS codes}
 
-\item{year}{The year the FIPS codes in the data are from}
+\item{year}{The year the FIPS codes in the data are from. Each code uses the
+latest crosswalk starting in or before this year. If the data already
+reflect a change made since the last census (e.g. 2005 data that include
+Broomfield, CO), pass the next census year instead (2010).}
 
 \item{target_year}{The year to convert FIPS codes to (defaults to most recent)}
 
 \item{weight_vars}{Optional vector of column names containing values to be weighted during aggregation}
 
-\item{agg_vars}{Optional vector of column names to be aggregated (using sum for numeric, first for non-numeric)}
+\item{agg_vars}{Optional vector of column names to be aggregated. Numeric
+columns are treated as counts (split by weight, then summed, like
+`weight_vars`); others keep the county's own value. Rates must be converted to
+counts before harmonizing.}
 
 \item{group_vars}{Optional vector of column names to group by (besides FIPS) when aggregating}
 
-\item{crosswalk}{A dataframe containing FIPS code changes (must be provided)}
+\item{crosswalk}{A dataframe containing FIPS code changes (must be provided):
+the output of `build_crosswalk()` with one weight column renamed to
+`weight` (`m2_weight` is a good default; `m5_weight` and `m6_weight`
+misplace some counties), or `data/input/fips2county/fips_crosswalk.csv`,
+which covers data from any year since 1970 (Alaska since 1993) and
+Connecticut's planning regions but not small boundary changes.}
 
-\item{weight_type}{How to handle weights: "provided" (use weights in crosswalk) or "equal" (split equally)}
+\item{weight_type}{Only "provided" (use weights in crosswalk) is supported}
 
-\item{handle_special_cases}{Logical; whether to apply special handling for cases like CT COGs (default TRUE)}
+\item{handle_special_cases}{Logical; whether to warn when Connecticut
+counties are converted to planning regions (default TRUE)}
 
 \item{output_format}{The format for the output FIPS column, either "standard" or "nhgis".}
 
-\item{na.rm}{Whether to remove NAs in weighting, by default "TRUE"}
+\item{na.rm}{Whether to remove NAs in weighting, by default "TRUE". A county
+whose own value is missing stays missing, even if neighbors contribute
+small pieces. A new county formed from several others is the sum of the
+ones that are not missing.}
 }
 \value{
 A dataframe with harmonized FIPS codes and appropriately weighted/aggregated values

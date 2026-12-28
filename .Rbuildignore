@@ -1,3 +1,4 @@
 ^fipsharmonizer\.Rproj$
 ^\.Rproj\.user$
 ^testing\.R$
+^data-raw$

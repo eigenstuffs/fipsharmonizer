@@ -10,7 +10,7 @@
 #'   - confidence: the percentage match for the most likely decade
 #'   - analysis_summary: detailed breakdown by decade
 #'
-#' @importFrom dplyr filter pull
+#' @importFrom dplyr %>% filter pull
 #' @importFrom stringr str_pad str_replace
 #'
 #' @export

@@ -15,7 +15,7 @@
 #'   harmonized column names ('fips_from', 'fips_to').
 #'
 #' @importFrom readr read_csv
-#' @importFrom dplyr bind_rows mutate select rename contains across
+#' @importFrom dplyr %>% bind_rows mutate select rename contains across
 #' @importFrom stringr str_c str_sub str_pad
 #' @importFrom rlang sym
 #'
